@@ -59,8 +59,7 @@
 
 .review-row{background:var(--cd);border-radius:14px;padding:12px;margin:9px 0;border:1px solid var(--bd)}
 .mini-chart{display:flex;align-items:end;gap:8px;height:130px;padding:12px 4px 0}.mini-bar{flex:1;min-width:0;background:linear-gradient(180deg,var(--ac),var(--ln));border-radius:8px 8px 2px 2px;position:relative}.mini-bar small{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:10px}.mini-bar b{position:absolute;top:-23px;left:0;right:0;text-align:center;font-size:10px}.admin-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admin-tools .b{margin:0}.print-only{display:none}@media print{body{background:#fff!important;color:#111!important}#app{max-width:none;padding:0}.b,.bk,.admin-tabs,button{display:none!important}.c,.stat{break-inside:avoid;box-shadow:none!important;border:1px solid #ddd!important}.print-only{display:block}}
-</style><style>.ns-guest div:has(>[data-a="auth:logout"]),.ns-guest .c:has(>#subscriptionCountdown){display:none!important}</style>
-</head><body><div id="app"></div>
+</style></head><body><div id="app"></div>
 <script>
 const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\s/g,''),f2=n=>fa(Math.round(n*100)/100);
 const RX=/[A-Za-z0-9!(){}\[\]∪∩'′=+×÷\/<>≤≥∈∉⊂∅^_-][A-Za-z0-9!(){}\[\]∪∩'′=+×÷\/<>≤≥∈∉⊂∅^_,. -]*/g;
@@ -162,11 +161,7 @@ function adminPanel(){theme();const now=Date.now(),active=ADMIN.members.filter(m
  A.innerHTML=`<div class="admin-top"><small>نمره‌ساز · مدیریت</small><div style="display:flex;justify-content:space-between;align-items:center"><b>پنل مدیر</b><button style="color:white;background:#ffffff22;border-radius:10px;padding:5px 10px" data-a="auth:logout">خروج</button></div></div><div class="admin-tabs"><button class="${AUTH.adminTab==='dashboard'?'on':''}" data-a="adm:tab:dashboard">داشبورد</button><button class="${AUTH.adminTab==='members'?'on':''}" data-a="adm:tab:members">اعضا</button><button class="${AUTH.adminTab==='codes'?'on':''}" data-a="adm:tab:codes">رمزها</button><button class="${AUTH.adminTab==='tools'?'on':''}" data-a="adm:tab:tools">ابزارها</button><button class="${AUTH.adminTab==='settings'?'on':''}" data-a="adm:tab:settings">تنظیمات</button></div>${content}`;
 }
 function loadStudentData(memberId){activeMemberId=memberId;try{const raw=localStorage.getItem('ns_student_data_'+memberId);if(raw){const o=JSON.parse(raw);S=o.S?{...S,...o.S}:S;P=o.P&&typeof o.P==='object'?o.P:{};}else if(!localStorage.getItem('ns_legacy_migrated')){const legacy=localStorage.getItem('ns2');if(legacy){const o=JSON.parse(legacy);if(o.S)S={...S,...o.S};if(o.P)P=o.P;localStorage.setItem('ns_legacy_migrated','1');}}else{S={x:0,st:0,ld:'',c:0,dg:{},bd:[],ex:{},g:15,ed:'',mg:0,exams:[],reviewDone:{}};P={};}}catch(e){}}
-/* نسخهٔ تلگرام (بدون ?p=bale): ورود بدون کد؛ فقط بخش رایگان باز است */
-const FREE_CHAPTERS=1; /* چند فصل/درس اول هر کتاب رایگان باشد */
-const GUEST=!BALE&&!new URLSearchParams(location.search).has('admin');
-function lockPaid(){SUBJ.forEach((s,si)=>{const free=new Set(root(si).slice(0,FREE_CHAPTERS).flatMap(n=>leaves(n)));s.L.forEach((l,li)=>{if(!free.has(li))l.q=[]})})}
-function draw(){if(GUEST){lockPaid();AUTH.role='guest';document.documentElement.classList.add('ns-guest')}clearInterval(tmr);const pp=$('#pop');pp&&pp.remove();if(!AUTH.role){roleScreen();return;}if(AUTH.role==='admin'){adminPanel();return;}const member=ADMIN.members.find(m=>m.id===AUTH.memberId);if(AUTH.role!=='guest'&&(!member||member.blocked||member.expiresAt<=Date.now())){AUTH.role=null;AUTH.memberId=null;authShell(`<div class="c"><h3>اشتراک فعال نیست</h3><p>اشتراک این حساب منقضی یا غیرفعال شده است. برای تمدید با مدیر نمره‌ساز تماس بگیر.</p><button class="b" data-a="auth:back">بازگشت به انتخاب نقش</button></div>`);return;}const[v,a]=V[V.length-1];({home,nd,lesson,quiz,res,exams,portfolio,mistakes,review,reminder,league}[v])(a);scrollTo(0,0);try{V.length>1?tg.BackButton.show():tg.BackButton.hide()}catch(e){}}
+function draw(){clearInterval(tmr);const pp=$('#pop');pp&&pp.remove();if(!AUTH.role){roleScreen();return;}if(AUTH.role==='admin'){adminPanel();return;}const member=ADMIN.members.find(m=>m.id===AUTH.memberId);if(!member||member.blocked||member.expiresAt<=Date.now()){AUTH.role=null;AUTH.memberId=null;authShell(`<div class="c"><h3>اشتراک فعال نیست</h3><p>اشتراک این حساب منقضی یا غیرفعال شده است. برای تمدید با مدیر نمره‌ساز تماس بگیر.</p><button class="b" data-a="auth:back">بازگشت به انتخاب نقش</button></div>`);return;}const[v,a]=V[V.length-1];({home,nd,read,lesson,quiz,res,exams,portfolio,mistakes,review,reminder,league}[v])(a);scrollTo(0,0);try{V.length>1?tg.BackButton.show():tg.BackButton.hide()}catch(e){}}
 const sty=s=>document.documentElement.style.setProperty('--h',s);
 /* تم‌ها: bg, card, text, muted, accent, link */
 const TH={pink:['🌸 صورتی','#fff3f7','#fff','#3d2a38','#8a6b7c','#ffc2d8','#b0386a'],lilac:['💜 بنفش','#f7f3ff','#fff','#2f2945','#736b90','#d6c7ff','#6a4bbf'],blue:['💙 آبی','#f1f7ff','#fff','#22304a','#647491','#bcd8ff','#2f62ad'],mint:['🌿 سبز','#f0faf5','#fff','#203a31','#5f7d71','#bcebd5','#1f7a55'],peach:['🍑 هلویی','#fff6ef','#fff','#43302a','#8b7065','#ffd2b5','#a8551f'],night:['🌙 شب','#1a1c2b','#25283a','#eef0ff','#a4a8c4','#b9b2f0','#c3bcff']};
@@ -177,6 +172,8 @@ SUBJ[0].tracks=['ensani'];
 function setup(){theme();const b=(k,o)=>'<div class="pk">'+Object.entries(o).map(([v,n])=>`<button class="${S[k]==v?'on':''}" data-a="set:${k}:${v}">${n}</button>`).join('')+'</div>';
  const ready=S.gd&&S.gr&&(S.gr<10||S.tr);
  A.innerHTML=`<h1>تنظیمات من ⚙️</h1><h3>من …</h3>${b('gd',{g:'👧 دخترم',b:'👦 پسرم'})}<h3>متوسطهٔ اول</h3>${b('gr',{7:GR[7],8:GR[8],9:GR[9]})}<h3>متوسطهٔ دوم</h3>${b('gr',{10:GR[10],11:GR[11],12:GR[12]})}${S.gr>=10?'<h3>رشته</h3>'+b('tr',TR):''}<h3>رنگ برنامه</h3>${b('th',Object.fromEntries(Object.entries(TH).map(([k,t])=>[k,t[0]])))}<button class="b" data-a="done" ${ready?'':'disabled'}>ذخیره و شروع</button>`}
+function books(){const g=f=>'<div class="g">'+SUBJ.map((s,i)=>!mine(s)||!f(s)?'':`<button class="sj fl" style="--h:${s.h};--d:${i%8*.5}s" data-a="s:${i}"><span>${s.e}</span><b>${E(s.n)}</b><small>تسلط ${fa(sm(i))}٪</small></button>`).join('')+'</div>';
+ return S.gr<10?g(()=>true):'<h4>درس‌های عمومی</h4>'+g(s=>!s.tracks)+'<h4>درس‌های تخصصی '+TR[S.tr]+'</h4>'+g(s=>s.tracks)}
 function home(){if(!S.ok)return setup();theme();sty(222);const t=day(),dn=S.dg[t]||0,L=lvl(S.x),a=50*(L-1)**2,b=50*L*L,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,hour=new Date().getHours(),greet=hour<11?'صبح بخیر':hour<17?'ظهر بخیر':'شب بخیر',sticker=hour<11?'🌤️':hour<17?'☀️':'🌙',name=E(ADMIN.members.find(m=>m.id===AUTH.memberId)?.name||(u&&u.first_name)||'');
  const upcoming=S.exams.filter(e=>e.date>=t).sort((x,y)=>x.date.localeCompare(y.date)),next=upcoming[0],left=next?Math.ceil((new Date(next.date+'T00:00:00')-new Date(t+'T00:00:00'))/864e5):null,mistakes=getMistakes();
  const lessons=SUBJ.flatMap((s,si)=>mine(s)?s.L.map((l,li)=>({s,si,l,li})).filter(x=>x.l.q.length):[]),weak=lessons.filter(x=>mast(x.si,x.li)<100).sort((x,y)=>mast(x.si,x.li)-mast(y.si,y.li))[0];
@@ -187,14 +184,22 @@ function home(){if(!S.ok)return setup();theme();sty(222);const t=day(),dn=S.dg[t
  <div class="feature-grid"><button class="feature" data-a="portfolio"><span class="fi">📊</span><b>پرتفوی من</b><small>پیشرفت و تسلط درس‌ها</small></button><button class="feature" data-a="mistakes"><span class="fi">🔁</span><b>مرور سریع اشتباهات</b><small>${fa(mistakes.length)} سؤال برای مرور</small></button></div>
  <div class="feature-grid"><button class="feature" data-a="review"><span class="fi">🗓️</span><b>مرور زمان‌بندی‌شده</b><small>مرور امروز و روزهای آینده</small></button><button class="feature" data-a="adaptive"><span class="fi">🧠</span><b>تمرین هوشمند</b><small>شروع از مبحث ضعیف‌تر</small></button><button class="feature" data-a="reminder"><span class="fi">⏰</span><b>یادآور مطالعه</b><small>تنظیم ساعت یادآوری</small></button><button class="feature" data-a="league"><span class="fi">🏆</span><b>چالش هفتگی</b><small>هدف‌گذاری و امتیاز شخصی</small></button></div>
  ${weak?`<div class="c"><b>💡 پیشنهاد مطالعه امروز</b><small style="display:block">برای تقویت ${E(weak.s.n)}، این مبحث را تمرین کن.</small><b>${E(weak.l.n)} · تسلط ${fa(mast(weak.si,weak.li))}٪</b><button class="b" data-a="l:${weak.si}:${weak.li}">شروع تمرین</button></div>`:''}
- <h3>درس‌ها</h3><small>پایهٔ ${GR[S.gr]}${S.gr>=10?' · '+TR[S.tr]:''}</small> <button class="bk" data-a="prof">⚙️ تغییر</button><div class="g">${SUBJ.map((s,i)=>!mine(s)?'':`<button class="sj fl" style="--h:${s.h};--d:${i*.5}s" data-a="s:${i}"><span>${s.e}</span><b>${E(s.n)}</b><small>تسلط ${fa(sm(i))}٪</small></button>`).join('')}<div class="sj soon"><span>➕</span><b>درس بعدی</b><small>به‌زودی</small></div></div>
+ <h3>درس‌ها</h3><small>پایهٔ ${GR[S.gr]}${S.gr>=10?' · '+TR[S.tr]:''}</small> <button class="bk" data-a="prof">⚙️ تغییر</button>${books()}
  <h3>نشان‌ها</h3><div class="bds">${BD.map(([e,n])=>`<div class="bd ${S.bd.includes(n)?'on':''}"><span>${e}</span><small>${n}</small></div>`).join('')}</div>`}
 const root=si=>SUBJ[si].T||SUBJ[si].L.map((l,li)=>({n:l.n,e:['🔢','🎲','🔄','🧩','➕'][li]||'📘',li}));
 const leaves=n=>n.li!=null?[n.li]:(n.k||[]).flatMap(leaves);
 const nmast=(si,n)=>{const ls=leaves(n);return ls.length?Math.round(ls.reduce((a,li)=>a+mast(si,li),0)/ls.length):0};
+/* ساختار هر درس: آموزش (آموزش، مرور) و تمرین (سؤالات نهایی، منتخب تشریحی) */
+const has=(n,si)=>!!(n.txt&&n.txt.length)||(n.li!=null&&!!SUBJ[n.si??si]?.L[n.li]?.q.length)||(n.k||[]).some(x=>has(x,n.si??si));
+function sections(si,s,d,finals,tli){const rd=(n,e,t)=>({n,e,sec:1,rd:1,txt:t});s.L[tli].q=(d&&d.tashrihi)||[];
+ return[{n:'آموزش',e:'📖',sec:1,k:[rd('آموزش','🧑‍🏫',d&&d.amoozesh),rd('مرور','🔁',d&&d.moroor)]},
+ {n:'تمرین',e:'✏️',sec:1,k:[{n:'سؤالات نهایی',e:'🎯',sec:1,k:finals},{n:'منتخب سؤالات تشریحی',e:'✍️',sec:1,li:tli,si}]}]}
+function read([si,path]){let k=root(si),n;path.forEach(i=>{n=k[i];k=n.k||[]});sty(SUBJ[si].h);
+ const t=[].concat(n.txt).map(x=>typeof x==='string'?{text:x}:x||{});
+ A.innerHTML=tp()+`<h1>${n.e} ${E(n.n)}</h1>`+t.map(x=>`<div class="c" style="line-height:2.1;white-space:pre-line">${x.title?'<b>'+E(x.title)+'</b><br>':''}${E(x.text||'')}</div>`).join('')}
 function nd([si,path]){const s=SUBJ[si];let kids=root(si),h=s.h,title=s.e+' '+s.n,sub='';
  path.forEach(i=>{const n=kids[i];h=n.h??h;title=n.e+' '+n.n;sub=n.s||'';kids=n.k||[]});sty(h);
- A.innerHTML=tp()+`<h1>${E(title)}</h1>${sub?'<small dir="auto">'+E(sub)+'</small>':''}<div class="g" style="margin-top:12px">${kids.map((n,i)=>{const locked=!!(!BALE&&(s.placeholder||n.soon||!leaves(n).some(li=>s.L[li]&&s.L[li].q&&s.L[li].q.length)));return `<button class="sj fl" style="--h:${n.h??(h+i*34)%360};--d:${i*.45}s" data-a="n:${si}:${[...path,i].join('.')}" ${locked?'aria-label="نیازمند اشتراک"':''}><span>${locked?'🔒':n.e}</span><b>${E(n.n)}</b><small>${locked?'🛒 خرید اشتراک':'تسلط '+fa(nmast(si,n))+'٪'}</small></button>`}).join('')}</div>`}
+ A.innerHTML=tp()+`<h1>${E(title)}</h1>${sub?'<small dir="auto">'+E(sub)+'</small>':''}<div class="g" style="margin-top:12px">${kids.map((n,i)=>{const locked=!!(s.placeholder||n.soon||!has(n,si));return `<button class="sj fl" style="--h:${n.h??(h+i*34)%360};--d:${i*.45}s" data-a="n:${si}:${[...path,i].join('.')}" ${locked?'aria-label="نیازمند اشتراک"':''}><span>${locked?'🔒':n.e}</span><b>${E(n.n)}</b><small>${locked?(n.sec||BALE?'قفل':'🛒 خرید اشتراک'):n.rd?'مطالعه':'تسلط '+fa(nmast(si,n))+'٪'}</small></button>`}).join('')}</div>`}
 function lesson([si,li]){const s=SUBJ[si],l=s.L[li],w=cnt(si,li,b=>b==0),ex=S.ex[K(si,li)];sty(s.h);
  A.innerHTML=tp()+`<h1>${E(l.n)}</h1><small>${E(s.n)}</small><div class="row" style="margin-top:10px"><div class="ch"><b>${fa(mast(si,li))}٪</b><small>تسلط</small></div><div class="ch"><b>${fa(cnt(si,li,b=>b>=0))}/${fa(l.q.length)}</b><small>دیده‌شده</small></div><div class="ch"><b>${ex==null?'—':fa(ex)}</b><small>بهترین آزمون</small></div></div>
  ${l.k=='cards'?`<button class="b" data-a="q:${si}:${li}:c">🃏 شروع مرور کارت‌ها</button>`:l.k=='spell'?`<button class="b" data-a="q:${si}:${li}:1">⌨️ بنویس</button><button class="b s" data-a="q:${si}:${li}:2">🔀 حروف را مرتب کن</button><button class="b s" data-a="q:${si}:${li}:3">▫️ حرف گمشده</button>`:`<button class="b" data-a="q:${si}:${li}:p">🎯 تمرین هوشمند</button>${l.q.some(q=>q.t!='fb')?`<button class="b s" data-a="q:${si}:${li}:x">⏱ آزمون ۲۰ نمره‌ای</button>`:''}<button class="b s" data-a="q:${si}:${li}:w" ${w?'':'disabled'}>🔁 مرور اشتباه‌ها (${fa(w)})</button>`}
@@ -296,7 +301,7 @@ function act(a,e){const[c,x,y,z]=a.split(':');
  if(c=='set'){S[x]=x=='gr'?+y:y;if(x=='th')S.tp=1;if(x=='gd'&&!S.tp)S.th=y=='g'?'pink':'blue';save();setup();return}
  if(c=='done'){S.ok=1;save();draw();return}
  if(c=='prof'){S.ok=0;draw();return}
- if(c=='s')go('nd',[+x,[]]);else if(c=='n'){const si=+x,p=y.split('.').map(Number);let k=root(si),n;p.forEach(i=>{n=k[i];k=n.k||[]});if(!BALE&&(SUBJ[si].placeholder||n.soon||(n.li!=null&&(!SUBJ[si].L[n.li]||!SUBJ[si].L[n.li].q.length))||!leaves(n).some(li=>SUBJ[si].L[li]&&SUBJ[si].L[li].q&&SUBJ[si].L[li].q.length))){showSubscription();return}n.li!=null?go('lesson',[si,n.li]):go('nd',[si,p])}else if(c=='l'){const si=+x,li=+y;if(!BALE&&(SUBJ[si].placeholder||!SUBJ[si].L[li]||!SUBJ[si].L[li].q.length)){showSubscription();return}go('lesson',[si,li])}else if(c=='q'){if(!BALE&&(!SUBJ[+x].L[+y]||!SUBJ[+x].L[+y].q.length)){showSubscription();return}start(+x,+y,z);}else if(c=='bk')bk();
+ if(c=='s'){go('nd',[+x,[]]);loadSubj(+x)}else if(c=='n'){const si=+x,p=y.split('.').map(Number);let k=root(si),n;p.forEach(i=>{n=k[i];k=n.k||[]});if(n.sec){if(!has(n,si))toast('این بخش هنوز قفل است');else if(n.rd)go('read',[si,p]);else n.li!=null?go('lesson',[si,n.li]):go('nd',[si,p])}else if((SUBJ[si].placeholder||n.soon||(n.li!=null&&(!SUBJ[si].L[n.li]||!SUBJ[si].L[n.li].q.length))||!has(n,si))){BALE?toast('این بخش هنوز قفل است'):showSubscription();return}n.li!=null?go('lesson',[si,n.li]):go('nd',[si,p])}else if(c=='l'){const si=+x,li=+y;if(!BALE&&(SUBJ[si].placeholder||!SUBJ[si].L[li]||!SUBJ[si].L[li].q.length)){showSubscription();return}go('lesson',[si,li])}else if(c=='q'){if(!BALE&&(!SUBJ[+x].L[+y]||!SUBJ[+x].L[+y].q.length)){showSubscription();return}start(+x,+y,z);}else if(c=='bk')bk();
  else if(c=='o'){const q=cur(),ok=+x===q.a;document.querySelectorAll('.o').forEach((b,j)=>{if(j===q.a)b.classList.add('ok');else if(j===+x)b.classList.add('no')});fin(ok)}
  else if(c=='t'){const q=cur(),ok=!!+x===q.a;document.querySelectorAll('.o').forEach((b,j)=>{if(!!(1-j)===q.a)b.classList.add('ok');else if(j==1-+x)b.classList.add('no')});fin(ok)}
  else if(c=='ck'){const q=cur(),v=nz($('#fi').value);if(!v)return;fin(q.a.some(s=>nz(s)==v))}
@@ -319,10 +324,34 @@ const PT=['قلمرو زبانی','قلمرو ادبی','قلمرو فکری'];
 const NS=[2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
 const TT={2:'مست و هشیار',3:'آزادی',5:'دماوندیه',6:'نی‌نامه',7:'در حقیقت عشق',8:'از پاریز تا پاریس',9:'کویر',10:'فصل شکوفایی',11:'آن شب عزیز',12:'گذر سیاوش از آتش',13:'خوان هشتم',14:'سی‌مرغ و سیمرغ',16:'کباب غاز',17:'خندۀ تو',18:'عشق جاودانی'};
 NS.forEach(n=>PT.forEach(p=>FAR.L.push({n:'درس '+fa(n)+' · '+p,q:[]})));
-function loadFar(){Promise.all(NS.map(n=>fetch('data/farsi-'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(all=>{const T=FAR.T.filter(t=>Array.isArray(t.k)&&t.k.some(x=>FAR.L[x.li]&&FAR.L[x.li].q.length));
- NS.forEach((n,k)=>{const d=all[k],b=3+k*3,ok=d&&Array.isArray(d.L);if(!ok&&![2,3,5].includes(n))return;if(ok)PT.forEach((_,j)=>FAR.L[b+j].q=d.L[j]||[]);
-  T.push({n:'درس '+fa(n),e:'📘',s:(ok&&d.title)||TT[n]||'',h:(25+n*37)%360,soon:ok?0:1,k:ok?PT.map((p,j)=>({n:p,e:['🔤','🎨','💡'][j],li:b+j})).filter(x=>FAR.L[x.li].q.length):[]})});
- FAR.T=T;if(['home','nd'].includes(V[V.length-1][0]))draw()})}
+/* جای ثابت برای سؤالات تشریحی؛ در انتهای فهرست تا پیشرفت قبلی به هم نریزد */
+const TS=FAR.L.length,LN=[1,...NS];
+LN.forEach(n=>FAR.L.push({n:'درس '+fa(n)+' · تشریحی',q:[]}));
+function loadFar(){const get=n=>gj('farsi12-'+n+'.json').then(d=>d||gj('farsi-'+n+'.json'));
+ Promise.all(LN.map(get)).then(all=>{const si=SUBJ.indexOf(FAR),tag=a=>a.map(x=>({...x,si}));
+  const first=FAR.T.find(t=>Array.isArray(t.k)&&t.k.some(x=>FAR.L[x.li]&&FAR.L[x.li].q.length));
+  const T=[];
+  LN.forEach((n,k)=>{const d=all[k];let finals=[],title=(d&&d.title)||TT[n]||'';
+   if(n===1){if(!first)return;if(d&&Array.isArray(d.L))first.k.forEach((x,j)=>{if(d.L[j]&&d.L[j].length)FAR.L[x.li].q=d.L[j]});finals=tag(first.k);title=(d&&d.title)||first.s||''}
+   else{const b=3+(k-1)*3;if(!d&&![2,3,5].includes(n))return;
+    if(d&&Array.isArray(d.L))PT.forEach((p,j)=>{FAR.L[b+j].q=d.L[j]||[];if(FAR.L[b+j].q.length)finals.push({n:p,e:['🔤','🎨','💡'][j],li:b+j,si})})}
+   T.push({n:'درس '+fa(n),e:'📘',s:title,h:(25+n*37)%360,soon:d||n===1?0:1,k:d||n===1?sections(si,FAR,d,finals,TS+k):[]})});
+  FAR.T=T;if(['home','nd'].includes(V[V.length-1][0]))draw()})}
+/* کتاب‌ها بدون نیاز به books.json: data/{نام}{پایه}-{درس}.json ، مثل data/gameeh12-2.json */
+const SLUG={'فارسی':'farsi','نگارش':'negaresh','ریاضی':'riazi','علوم تجربی':'olum','قرآن':'quran','هدیه‌های آسمان':'hedye','مطالعات اجتماعی':'motaleat','هنر':'honar','عربی':'arabi','زبان انگلیسی':'zaban','پیام‌های آسمان':'payam','کار و فناوری':'kar','فرهنگ و هنر':'farhang','تفکر و سبک زندگی':'tafakor','آمادگی دفاعی':'defa','دین و زندگی':'dini','جغرافیای ایران':'iran','انسان و محیط زیست':'mohit','سلامت و بهداشت':'salamat','هندسه':'hendese','فیزیک':'fizik','شیمی':'shimi','حسابان':'hesaban','آزمایشگاه علوم تجربی':'azmayeshgah','زیست‌شناسی':'zist','زمین‌شناسی':'zamin','گسسته':'gosaste','علوم و فنون ادبی':'fonoon','جامعه‌شناسی':'gameeh','منطق':'mantegh','اقتصاد':'eghtesad','ریاضی و آمار':'amar','تاریخ':'tarikh','جغرافیا':'joghrafia','فلسفه':'falsafe','آمار و احتمال':'ehtemal','روان‌شناسی':'ravan'};
+/* تعداد درس یا فصل هر کتاب: «نام+پایه: تعداد». عددها را خودت اینجا اضافه یا اصلاح کن */
+const COUNT={riazi7:9,riazi8:9,riazi9:8,gameeh12:10,tarikh12:12,joghrafia12:6,zist12:8,shimi12:4,fizik12:4,hesaban12:5,hendese12:3,gosaste12:3};
+const seen=()=>{try{return JSON.parse(localStorage.getItem('ns_books')||'[]')}catch(e){return[]}};
+async function loadSubj(si){const b=SUBJ[si];if(!b||!b.slug||b.busy||b.done)return;b.busy=1;
+ const all=await Promise.all(Array.from({length:30},(_,i)=>gj(b.slug+b.grade+'-'+(i+1)+'.json')));b.busy=0;
+ const last=all.reduce((m,d,i)=>d?i+1:m,0);if(!last)return;b.done=1;
+ const count=Math.max(last,b.T.length),L=[],T=[];b.L=L;b.placeholder=false;
+ for(let n=1;n<=count;n++){const d=all[n-1],finals=[];
+  if(d)(d.L||[]).forEach((q,j)=>{if(!Array.isArray(q)||!q.length)return;const name=b.slug=='farsi'&&d.L.length==3?PT[j]:d.L.length>1?'بخش '+fa(j+1):'سؤال‌ها';finals.push({n:name,e:'📘',li:L.length,si});L.push({n:'درس '+fa(n)+' · '+name,q,key:b.slug+b.grade+'_'+n+'_'+j})});
+  const t=L.length;L.push({n:'درس '+fa(n)+' · تشریحی',q:[],key:b.slug+b.grade+'_'+n+'_t'});
+  T.push({n:'درس '+fa(n),e:'📘',s:(d&&d.title)||'',h:(b.h+n*37)%360,soon:d?0:1,k:d?sections(si,b,d,finals,t):[]})}
+ b.T=T;try{localStorage.setItem('ns_books',JSON.stringify([...new Set([...seen(),b.id])]))}catch(e){}
+ pull();if(['home','nd'].includes(V[V.length-1][0]))draw()}
 /* کتاب‌های تازه از data/books.json خوانده می‌شوند؛ برای افزودنشان به این فایل دست نزن */
 const gj=f=>fetch('data/'+f,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(e=>{console.error('خطا در خواندن data/'+f,e);return null});
 async function loadBooks(){
@@ -338,39 +367,43 @@ async function loadBooks(){
   const sub={id:b.id,n:b.name,e:typeof b.icon==='string'?b.icon:'📗',h,rtl:b.format!=='mixed',grade:Number.isInteger(Number(b.grade))?Number(b.grade):12,tracks:rawTracks,L:[],T:[]};
   const all=await Promise.all(Array.from({length:lessonCount},(_,i)=>gj(b.id+'-'+(i+1)+'.json')));
   all.forEach((d,i)=>{
-   if(!d||!Array.isArray(d.L))return;
+   if(!d||!(Array.isArray(d.L)||d.amoozesh||d.moroor||d.tashrihi))return;
    const n=i+1,kids=[];
-   d.L.forEach((questions,j)=>{
+   (d.L||[]).forEach((questions,j)=>{
     if(!Array.isArray(questions)||!questions.length)return;
     const name=Array.isArray(b.parts)&&typeof b.parts[j]==='string'&&b.parts[j].trim()?b.parts[j]:(d.L.length>1?'بخش '+fa(j+1):'سؤال‌ها');
     const li=sub.L.length;
     sub.L.push({n:'درس '+fa(n)+' · '+name,q:questions,key:b.id+'_'+n+'_'+j});
-    kids.push({n:name,e:'📘',li});
+    kids.push({n:name,e:'📘',li,si:SUBJ.length});
    });
-   if(kids.length)sub.T.push({n:'درس '+fa(n),e:'📘',s:typeof d.title==='string'?d.title:'',h:(h+n*37)%360,k:kids});
+   const si=SUBJ.length,tli=sub.L.length;sub.L.push({n:'درس '+fa(n)+' · تشریحی',q:[],key:b.id+'_'+n+'_t'});
+    const k=sections(si,sub,d,kids,tli);
+    sub.T.push({n:'درس '+fa(n),e:'📘',s:typeof d.title==='string'?d.title:'',h:(h+n*37)%360,k});
   });
-  if(sub.L.length)SUBJ.push(sub);
+  if(sub.T.length)SUBJ.push(sub);
  }
 
  // بلوک‌های نمایشی کتاب‌های فاقد محتوا؛ کتاب‌های واقعیِ موجود در SUBJ یا data/books.json تکرار نمی‌شوند.
  function addPlaceholderCatalog(){
+   const M=SUBJ.find(s=>s.id==='math');if(M){M.n='ریاضی و آمار ۱۲';M.tracks=['ensani']}
   const commonPrimary=['فارسی','نگارش','ریاضی','علوم تجربی','قرآن','هدیه‌های آسمان','مطالعات اجتماعی','هنر'];
   const commonMiddle=['فارسی','نگارش','ریاضی','علوم تجربی','مطالعات اجتماعی','عربی','زبان انگلیسی','پیام‌های آسمان','قرآن','کار و فناوری','فرهنگ و هنر','تفکر و سبک زندگی'];
   const commonHigh=['فارسی','نگارش','عربی','زبان انگلیسی','دین و زندگی'];
   const byGrade={
-   10:{common:['جغرافیای ایران','آمادگی دفاعی'],riazi:['هندسه','فیزیک','شیمی','حسابان','آزمایشگاه علوم تجربی'],tajrobi:['زیست‌شناسی','فیزیک','شیمی','ریاضی','زمین‌شناسی'],ensani:['علوم و فنون ادبی','جامعه‌شناسی','منطق','اقتصاد','ریاضی و آمار','تاریخ','جغرافیا']},
-   11:{common:['انسان و محیط زیست'],riazi:['هندسه','فیزیک','شیمی','حسابان','آزمایشگاه علوم تجربی'],tajrobi:['زیست‌شناسی','فیزیک','شیمی','ریاضی','زمین‌شناسی'],ensani:['علوم و فنون ادبی','جامعه‌شناسی','فلسفه','روان‌شناسی','ریاضی و آمار','تاریخ','جغرافیا']},
-   12:{common:['سلامت و بهداشت'],riazi:['هندسه','فیزیک','شیمی','حسابان','گسسته'],tajrobi:['زیست‌شناسی','فیزیک','شیمی','ریاضی','زمین‌شناسی'],ensani:['علوم و فنون ادبی','جامعه‌شناسی','فلسفه','روان‌شناسی','ریاضی و آمار','تاریخ','جغرافیا']}
+   10:{common:['جغرافیای ایران','آمادگی دفاعی'],riazi:['هندسه','فیزیک','شیمی','ریاضی','آزمایشگاه علوم تجربی'],tajrobi:['زیست‌شناسی','فیزیک','شیمی','ریاضی'],ensani:['علوم و فنون ادبی','جامعه‌شناسی','منطق','اقتصاد','ریاضی و آمار','تاریخ','جغرافیا']},
+   11:{common:['انسان و محیط زیست'],riazi:['هندسه','فیزیک','شیمی','حسابان','آمار و احتمال','آزمایشگاه علوم تجربی'],tajrobi:['زیست‌شناسی','فیزیک','شیمی','ریاضی','زمین‌شناسی'],ensani:['علوم و فنون ادبی','جامعه‌شناسی','فلسفه','روان‌شناسی','ریاضی و آمار','تاریخ','جغرافیا']},
+   12:{common:['سلامت و بهداشت'],riazi:['هندسه','فیزیک','شیمی','حسابان','گسسته'],tajrobi:['زیست‌شناسی','فیزیک','شیمی','ریاضی'],ensani:['علوم و فنون ادبی','جامعه‌شناسی','فلسفه','ریاضی و آمار','تاریخ','جغرافیا']}
   };
   const norm=x=>String(x||'').replace(/دوازدهم/g,'۱۲').replace(/\s+/g,' ').trim();
   const exists=(name,g,tr)=>SUBJ.some(s=>norm(s.n)===norm(name+' '+fa(g))&&Number(s.grade||12)===g&&(!tr||!s.tracks||s.tracks.includes(tr)));
   const add=(name,g,tr)=>{
-   if(exists(name,g,tr))return;
+   if(exists(name,g,tr)||(name==='زبان انگلیسی'&&g===12&&SUBJ.some(s=>s.id==='eng')))return;
    const label=name+' '+fa(g),id='ph'+g+name.replace(/[^\u0600-\u06FFa-z0-9]/gi,'').slice(0,8)+(tr||'');
    if(SUBJ.some(s=>s.id===id))return;
-   const count=g<=6?12:g<=9?14:12,L=[],T=[];
+   const count=COUNT[SLUG[name]+(name==='فیزیک'&&tr==='riazi'?'r':'')+g]||(g<=6?12:g<=9?14:12),L=[],T=[];
    for(let i=1;i<=count;i++){const li=L.length;L.push({n:'درس '+fa(i),q:[]});T.push({n:'درس '+fa(i),e:'📘',li,h:(g*19+i*29)%360})}
-   SUBJ.push({id,n:label,e:g<=6?'📚':g<=9?'📘':'🎓',h:(g*23+name.length*13)%360,grade:g,tracks:tr?[tr]:undefined,placeholder:true,L,T});
+   const slug=SLUG[name]&&SLUG[name]+(name==='فیزیک'&&tr==='riazi'?'r':'');
+    SUBJ.push({slug,rtl:!['riazi','hendese','hesaban','gosaste','fizik','fizikr','shimi','amar','zaban'].includes(slug),id,n:label,e:g<=6?'📚':g<=9?'📘':'🎓',h:(g*23+name.length*13)%360,grade:g,tracks:tr?[tr]:undefined,placeholder:true,L,T});
   };
   for(let g=1;g<=6;g++)commonPrimary.forEach(n=>add(n,g));
   for(let g=7;g<=9;g++)commonMiddle.forEach(n=>add(n,g));
@@ -381,11 +414,12 @@ async function loadBooks(){
   }
  }
  addPlaceholderCatalog();
+  seen().forEach(id=>loadSubj(SUBJ.findIndex(s=>s.id===id)));
 
  if(['home','nd'].includes(V[V.length-1][0]))draw();
  pull();
 }
-restoreLocal();if(!GUEST)restoreStudentSession();draw();loadFar();loadBooks();
+restoreLocal();if(!restoreStudentSession())draw();else draw();loadFar();loadBooks();
 // به‌روزرسانی شمارش معکوس اشتراک هر دقیقه
 setInterval(()=>{try{const el=document.getElementById('subscriptionCountdown');const m=ADMIN.members.find(v=>v.id===AUTH.memberId);if(el&&m)el.textContent=subscriptionCountdown(m.expiresAt);if(m&&(!m.blocked)&&m.expiresAt<=Date.now()){clearStudentSession();AUTH.role=null;AUTH.memberId=null;draw();}}catch(e){}},60000);
 // یادآور روزانه فقط تا زمانی که صفحه/مینی‌اپ باز است می‌تواند بررسی شود.
